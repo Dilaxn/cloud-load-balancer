@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox alignment="CENTER" spacing="10" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml">
+    <Label text="File Operations" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+    <Button text="Upload File" onAction="#handleUpload" />
+    <Button text="Download File" onAction="#handleDownload" />
+    <Button text="Delete File" onAction="#handleDelete" />
+    <Label fx:id="statusMessage" textFill="green" />
+</VBox>

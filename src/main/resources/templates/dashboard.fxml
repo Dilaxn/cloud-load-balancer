@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml">
+    <top>
+        <Label text="Dashboard" style="-fx-font-size: 24px; -fx-font-weight: bold;" BorderPane.alignment="CENTER" />
+    </top>
+    <center>
+        <VBox alignment="CENTER" spacing="20">
+            <Button text="Manage Users" onAction="#openUserManagement" />
+            <Button text="File Operations" onAction="#openFileOperations" />
+        </VBox>
+    </center>
+    <bottom>
+        <Button text="Logout" onAction="#handleLogout" BorderPane.alignment="CENTER" />
+    </bottom>
+</BorderPane>

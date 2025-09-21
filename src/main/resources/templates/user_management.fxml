@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox alignment="CENTER" spacing="10" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml">
+    <Label text="User Management" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+    <TableView fx:id="userTable" prefHeight="200" prefWidth="400">
+        <columns>
+            <TableColumn text="ID" fx:id="idColumn" />
+            <TableColumn text="Username" fx:id="usernameColumn" />
+            <TableColumn text="Role" fx:id="roleColumn" />
+        </columns>
+    </TableView>
+    <HBox spacing="10">
+        <Button text="Add User" onAction="#handleAddUser" />
+        <Button text="Update User" onAction="#handleUpdateUser" />
+        <Button text="Delete User" onAction="#handleDeleteUser" />
+    </HBox>
+    <Label fx:id="statusMessage" textFill="green" />
+</VBox>
