@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: cloud-load-balancer-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: cloud_load_balancer
+      MYSQL_USER: root
+      MYSQL_PASSWORD: password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - cloud-network
+
+  sqlite:
+    image: nouchka/sqlite3
+    container_name: cloud-load-balancer-sqlite
+    restart: always
+    volumes:
+      - sqlite_data:/data
+    networks:
+      - cloud-network
+
+#  file-server:
+#    build:
+#      context: ./file-server
+#    container_name: cloud-file-server
+#    restart: always
+#    volumes:
+#      - file_storage:/data
+#    ports:
+#      - "3000:3000"
+#    networks:
+#      - cloud-network
+
+  load-balancer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cloud-load-balancer
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+      - sqlite
+#      - file-server
+    networks:
+      - cloud-network
+
+volumes:
+  mysql_data:
+  sqlite_data:
+  file_storage:
+
+networks:
+  cloud-network:
+    driver: bridge
