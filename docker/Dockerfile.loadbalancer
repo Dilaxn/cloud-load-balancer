@@ -1,0 +1,4 @@
+FROM openjdk:21-jdk-slim
+COPY cloud-load-balancer-1.0-SNAPSHOT.jar /app/cloud-load-balancer-1.0-SNAPSHOT.jar
+WORKDIR /app
+ENTRYPOINT ["java", "-jar", "cloud-load-balancer-1.0-SNAPSHOT.jar"]
